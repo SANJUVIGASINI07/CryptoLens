@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRACE-X — Blockchain Forensic Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .view { display:none; }
+    .view.active { display:block; }
+    .view-grid { display:grid; gap:14px; }
+    .view-grid.two { grid-template-columns:minmax(0,1.35fr) minmax(300px,.65fr); }
+    .view-grid.three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .metric-large { font:800 34px/1 Manrope, sans-serif; color:#17211d; margin-top:8px; }
+    .metric-label { font:700 10px/1.2 Manrope,sans-serif; color:#64716b; letter-spacing:.8px; }
+    .panel-copy { color:#64716b; font-size:12px; line-height:1.65; }
+    .mini-list { display:grid; gap:9px; }
+    .mini-row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 13px; border:1px solid #e2e7e4; border-radius:9px; background:#fbfcfb; }
+    .mini-row strong { font:700 12px Manrope,sans-serif; color:#17211d; }
+    .mini-row span { color:#64716b; font-size:11px; }
+    .action-row { display:flex; flex-wrap:wrap; gap:10px; }
+    .secondary-button { min-height:42px; padding:0 15px; border:1px solid #d5ddd9; background:#fff; color:#17211d; border-radius:9px; font:700 11px Manrope,sans-serif; }
+    .secondary-button:hover { border-color:#9fb3aa; background:#f6f9f7; }
+    .success-button { min-height:42px; padding:0 15px; border:1px solid #1f8a63; background:#1f8a63; color:#fff; border-radius:9px; font:700 11px Manrope,sans-serif; }
+    .pill { display:inline-flex; align-items:center; gap:6px; padding:6px 9px; border-radius:999px; background:#e8f5ef; color:#147a63; font:700 9px Manrope,sans-serif; }
+    .pill.amber { background:#fff4dd; color:#a96d13; }
+    .pill.red { background:#fdecef; color:#b83b4e; }
+    .page-card { padding:22px; border:1px solid #e2e7e4; border-radius:12px; background:#fff; box-shadow:0 10px 24px rgba(15,25,20,.04); }
+    .page-card h3 { font:800 18px Manrope,sans-serif; color:#17211d; margin:6px 0 5px; }
+    .page-card h4 { font:700 13px Manrope,sans-serif; color:#17211d; margin-bottom:10px; }
+    .timeline { display:grid; gap:8px; }
+    .timeline-row { display:grid; grid-template-columns:90px 16px 1fr; gap:10px; align-items:center; min-height:48px; }
+    .timeline-time { font:600 10px 'JetBrains Mono',monospace; color:#64716b; }
+    .timeline-dot { width:8px; height:8px; background:#1f8a63; border-radius:50%; box-shadow:0 0 0 4px #e8f5ef; }
+    .timeline-card { padding:10px 12px; border:1px solid #e2e7e4; border-radius:8px; background:#fbfcfb; }
+    .timeline-card strong { font:700 11px Manrope,sans-serif; color:#17211d; }
+    .timeline-card span { display:block; margin-top:3px; color:#64716b; font-size:10px; }
+    .report-paper { background:#fff; border:1px solid #dfe5e2; border-radius:10px; padding:28px; }
+    .report-head { display:flex; justify-content:space-between; align-items:flex-start; gap:20px; padding-bottom:18px; border-bottom:1px solid #e2e7e4; margin-bottom:18px; }
+    .report-title { font:800 22px Manrope,sans-serif; color:#17211d; }
+    .report-meta { color:#64716b; font-size:10px; line-height:1.7; }
+    .empty-state { padding:42px 24px; text-align:center; border:1px dashed #ccd6d1; border-radius:11px; color:#64716b; background:#fbfcfb; }
+    .empty-state strong { display:block; font:800 16px Manrope,sans-serif; color:#17211d; margin-bottom:7px; }
+    .graph-card .network-container { min-height:390px; }
+    @media (max-width:1050px){.view-grid.two,.view-grid.three{grid-template-columns:1fr}.sidebar{width:220px}.main-content{width:calc(100% - 220px);margin-left:220px}}
+    @media (max-width:800px){.sidebar{position:relative;width:100%;height:auto}.main-content{width:100%;margin-left:0}}
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="tx-logo" aria-label="TRACE-X logo"><span class="tx-t">T</span><span class="tx-x">X</span></div>
+      <div><div class="brand-name">TRACE-X</div><div class="brand-subtitle">Blockchain Forensic Intelligence</div></div>
+    </div>
+    <div class="sidebar-section">
+      <div class="section-label">INVESTIGATION</div>
+      <button class="side-item" data-section="dashboard"><span class="side-icon">⌂</span><span>Command Center</span></button>
+      <button class="side-item active" data-section="wallet"><span class="side-icon">◎</span><span>Wallet Intelligence</span></button>
+      <button class="side-item" data-section="trace"><span class="side-icon">↗</span><span>Fund Tracing</span></button>
+      <button class="side-item" data-section="risk"><span class="side-icon">△</span><span>Risk Intelligence</span></button>
+      <button class="side-item" data-section="evidence"><span class="side-icon">▤</span><span>Evidence & Reports</span></button>
+    </div>
+    <div class="sidebar-spacer"></div>
+    <div class="case-card">
+      <div class="case-label">ACTIVE CASE</div>
+      <div class="case-id">CASE-TRX-001</div>
+      <div class="case-meta"><span class="status-dot"></span> Investigation active</div>
+      <div class="case-chain">Ethereum Mainnet</div>
+    </div>
+    <div class="sidebar-footer">TRACE-X v2.0 · MVP</div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow" id="pageEyebrow">WALLET INTELLIGENCE</div>
+        <h1 id="pageTitle">Wallet Investigation</h1>
+        <p class="top-description" id="pageDescription">Analyze on-chain behavior, risk signals and connected fund flows.</p>
+      </div>
+      <div class="system-card"><span class="status-dot"></span><div><strong>DATA SERVICES ONLINE</strong><small>Ethereum · Etherscan</small></div></div>
+    </header>
+
+    <!-- WALLET VIEW -->
+    <section id="view-wallet" class="view active">
+      <section class="investigation-panel">
+        <div class="panel-heading"><div><div class="eyebrow small">NEW INVESTIGATION</div><h2>Investigate an Ethereum wallet</h2></div><span class="live-badge"><span class="status-dot"></span> LIVE DATA</span></div>
+        <div class="search-row"><div class="wallet-field"><div class="field-prefix">0x</div><input id="walletInput" autocomplete="off" spellcheck="false" value="0x742d35Cc6634C0532925a3b844Bc454e4438f44e" placeholder="Enter a 42-character Ethereum wallet address" /><button id="clearButton" class="clear-button" aria-label="Clear wallet">×</button></div><button id="analyzeButton" class="analyze-button">ANALYZE WALLET <span>→</span></button></div>
+        <div id="errorMessage" class="error-message" role="alert"></div><div class="search-meta"><span>● REAL-TIME</span><span>•</span><span>ON-CHAIN TRANSACTION DATA</span></div>
+      </section>
+      <section id="loading" class="loading-panel hidden"><div class="loader-ring"></div><div><strong id="loadingTitle">Retrieving blockchain evidence</strong><span id="loadingSubtitle">Extracting transactions, behavioral features and network relationships.</span></div></section>
+      <section id="walletResults" class="results hidden">
+        <div class="wallet-header"><div><div class="eyebrow small">INVESTIGATED WALLET</div><div class="wallet-address-row"><h2 id="walletAddress">—</h2><span class="verified-badge">ON-CHAIN</span></div></div><div class="investigation-time">INVESTIGATION<span id="investigationTime">—</span></div></div>
+        <div class="kpi-grid">
+          <article class="kpi-card risk-card"><div class="kpi-top"><span>RISK SCORE</span><span>●</span></div><div class="risk-display"><div class="risk-score-circle"><span id="riskScore">0</span><small>/100</small></div><div><div id="riskLevel" class="risk-level">—</div><div class="risk-description">Explainable assessment</div></div></div><div class="risk-bar"><div id="riskBar"></div></div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>TRANSACTIONS</span><span>↔</span></div><div id="txCount" class="big-number">0</div><div class="kpi-caption">Analyzed transactions</div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>COUNTERPARTIES</span><span>◌</span></div><div id="counterparties" class="big-number">0</div><div class="kpi-caption">Unique wallets observed</div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>TRACE DEPTH</span><span>↗</span></div><div id="traceDepth" class="big-number">0 HOP</div><div id="edgeCount" class="kpi-caption">0 network edges</div></article>
+        </div>
+        <div class="analysis-grid">
+          <section class="panel graph-panel"><div class="panel-header"><div><div class="eyebrow small">FUND FLOW</div><h3>Transaction Network</h3><p>Observed wallet relationships and directional fund movement.</p></div><div class="panel-badge">LIVE TRACE</div></div><div id="networkGraph" class="network-container"><div class="network-helper">RUN AN ANALYSIS TO LOAD THE NETWORK</div></div><div class="graph-legend"><span><i class="legend-target"></i> Target wallet</span><span><i class="legend-node"></i> Connected wallet</span><span><i class="legend-line"></i> Observed flow</span></div></section>
+          <section class="panel risk-panel"><div class="panel-header"><div><div class="eyebrow small">RISK INTELLIGENCE</div><h3>Why it was flagged</h3></div></div><div class="risk-panel-content"><div class="risk-summary"><div class="mini-score"><span id="riskMini">0</span><small>/100</small></div><div><strong id="riskMiniLevel">—</strong><p>Explainable behavioral score</p></div></div><div class="indicator-title">SIGNAL CONTRIBUTORS</div><div id="indicators" class="indicators"></div></div></section>
+        </div>
+        <section class="panel behavior-panel"><div class="panel-header"><div><div class="eyebrow small">BEHAVIORAL PROFILE</div><h3>Observed wallet activity</h3></div><div class="panel-stat">DERIVED FROM ANALYZED TRANSACTIONS</div></div><div class="behavior-grid"><div class="behavior-item"><span>INCOMING</span><strong id="incoming">0</strong><small>transactions</small></div><div class="behavior-item"><span>OUTGOING</span><strong id="outgoing">0</strong><small>transactions</small></div><div class="behavior-item"><span>TOTAL INFLOW</span><strong id="inflow">0</strong><small>ETH</small></div><div class="behavior-item"><span>TOTAL OUTFLOW</span><strong id="outflow">0</strong><small>ETH</small></div><div class="behavior-item"><span>AVG GAP</span><strong id="avgGap">0</strong><small>between transactions</small></div></div></section>
+        <section class="summary-panel"><div class="summary-mark">TX</div><div class="summary-content"><div class="eyebrow small">FORENSIC ASSESSMENT</div><h3 id="summaryTitle">Investigation finding</h3><p id="summary">Run an investigation to generate a forensic assessment.</p></div><span class="summary-status">REVIEW REQUIRED</span></section>
+      </section>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="view-dashboard" class="view">
+      <div class="view-grid three">
+        <div class="page-card"><div class="metric-label">OPEN INVESTIGATION</div><div id="dashCase" class="metric-large">CASE-TRX-001</div><p class="panel-copy">Current case workspace</p></div>
+        <div class="page-card"><div class="metric-label">LATEST RISK</div><div id="dashRisk" class="metric-large">—</div><p class="panel-copy">Run an investigation to populate</p></div>
+        <div class="page-card"><div class="metric-label">NETWORK SCOPE</div><div id="dashNetwork" class="metric-large">—</div><p class="panel-copy">Nodes and traced edges</p></div>
+      </div>
+      <div class="view-grid two" style="margin-top:14px"><div class="page-card"><div class="eyebrow small">CASE OVERVIEW</div><h3>Command Center</h3><p class="panel-copy">A single workspace for investigators to move from wallet intake to risk reasoning, fund tracing and evidence preparation.</p><div class="action-row" style="margin-top:16px"><button class="success-button" id="dashboardAnalyze">Analyze current wallet</button><button class="secondary-button" data-goto="trace">Open fund tracing</button><button class="secondary-button" data-goto="risk">Open risk intelligence</button></div></div><div class="page-card"><div class="eyebrow small">WORKFLOW</div><h3>Investigation lifecycle</h3><div class="mini-list"><div class="mini-row"><strong>01 · Intake</strong><span>Wallet address</span></div><div class="mini-row"><strong>02 · Analyze</strong><span>Transactions + behavior</span></div><div class="mini-row"><strong>03 · Trace</strong><span>Connected wallets</span></div><div class="mini-row"><strong>04 · Assess</strong><span>Explainable risk</span></div><div class="mini-row"><strong>05 · Report</strong><span>Evidence package</span></div></div></div></div>
+    </section>
+
+    <!-- TRACE -->
+    <section id="view-trace" class="view">
+      <div class="page-card" style="margin-bottom:14px"><div class="eyebrow small">FUND TRACING</div><h3>Multi-hop transaction investigation</h3><p class="panel-copy">Follow observed wallet relationships from the investigated address through the connected network.</p><div class="action-row" style="margin-top:14px"><button class="success-button" id="traceAnalyze">Refresh trace from wallet</button><button class="secondary-button" data-goto="wallet">Back to wallet intelligence</button></div></div>
+      <div class="view-grid two"><section class="page-card graph-card"><div class="eyebrow small">NETWORK TOPOLOGY</div><h3>Fund Flow Network</h3><p class="panel-copy">Click a wallet node to place its address into the investigation field.</p><div id="traceNetwork" class="network-container" style="margin-top:14px;min-height:450px"></div></section><section class="page-card"><div class="eyebrow small">TRACE SUMMARY</div><h3 id="traceSummaryTitle">No trace loaded</h3><div class="mini-list" id="traceSummary"><div class="empty-state"><strong>Run an analysis first</strong>TRACE-X will populate the multi-hop network here.</div></div></section></div>
+    </section>
+
+    <!-- RISK -->
+    <section id="view-risk" class="view">
+      <div class="view-grid two"><section class="page-card"><div class="eyebrow small">RISK INTELLIGENCE</div><h3>Explainable behavioral assessment</h3><div class="risk-summary" style="margin:18px 0"><div class="mini-score"><span id="riskPageScore">—</span><small>/100</small></div><div><strong id="riskPageLevel">NO ANALYSIS</strong><p>Current investigation score</p></div></div><div class="indicator-title" style="margin-left:0">DETECTED INDICATORS</div><div id="riskPageIndicators" class="indicators" style="padding-left:0;padding-right:0"></div></section><section class="page-card"><div class="eyebrow small">METHODOLOGY</div><h3>Why the score is explainable</h3><p class="panel-copy">The current MVP combines observed transaction activity patterns into a deterministic heuristic risk score. Each triggered signal is surfaced to the investigator rather than hidden behind an opaque label.</p><div class="mini-list" style="margin-top:15px"><div class="mini-row"><strong>Transaction activity</strong><span>Behavioral signal</span></div><div class="mini-row"><strong>Counterparty diversity</strong><span>Relationship signal</span></div><div class="mini-row"><strong>Flow directionality</strong><span>Movement signal</span></div></div></section></div>
+      <div class="page-card" style="margin-top:14px"><div class="eyebrow small">INVESTIGATOR INTERPRETATION</div><h3 id="riskInterpretation">No investigation loaded</h3><p id="riskInterpretationText" class="panel-copy">Run a wallet analysis to produce an evidence-backed risk interpretation.</p></div>
+    </section>
+
+    <!-- EVIDENCE -->
+    <section id="view-evidence" class="view">
+      <div class="page-card" style="margin-bottom:14px"><div class="eyebrow small">EVIDENCE & REPORTS</div><h3>Investigation evidence package</h3><p class="panel-copy">Prepare a structured, investigator-readable summary from the latest analysis.</p><div class="action-row" style="margin-top:14px"><button class="success-button" id="printReport">Print / Save report</button><button class="secondary-button" id="copyCaseSummary">Copy case summary</button></div></div>
+      <div class="report-paper" id="reportPaper"><div class="report-head"><div><div class="report-title">TRACE-X Investigation Report</div><div class="report-meta">Case: <span id="reportCase">CASE-TRX-001</span><br>Target: <span id="reportTarget">—</span><br>Generated: <span id="reportGenerated">—</span></div></div><span id="reportRiskPill" class="pill">NO ANALYSIS</span></div><div class="view-grid two"><div><h4>Behavioral findings</h4><div id="reportBehavior" class="mini-list"><div class="empty-state"><strong>No analysis loaded</strong>Run an investigation first.</div></div></div><div><h4>Risk indicators</h4><div id="reportIndicators" class="mini-list"><div class="empty-state"><strong>No indicators</strong>Run an investigation first.</div></div></div></div><div style="margin-top:20px"><h4>Investigation timeline</h4><div id="reportTimeline" class="timeline"><div class="empty-state"><strong>No timeline yet</strong>Transaction analysis will populate this area.</div></div></div></div>
+    </section>
+
+    <footer class="footer"><span>TRACE-X · BLOCKCHAIN FORENSIC INTELLIGENCE</span><span>READ-ONLY PUBLIC LEDGER ANALYSIS</span></footer>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
